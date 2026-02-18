@@ -49,437 +49,438 @@ SET default_table_access_method = heap;
 
 CREATE TABLE public.galaxy (
     galaxy_id integer NOT NULL,
-    name character varying(50) NOT NULL,
-    description text,
-    has_life boolean NOT NULL,
-    distance_from_earth numeric
-);
+        name character varying(50) NOT NULL,
+            description text,
+                has_life boolean NOT NULL,
+                    distance_from_earth numeric
+                    );
 
 
-ALTER TABLE public.galaxy OWNER TO freecodecamp;
+                    ALTER TABLE public.galaxy OWNER TO freecodecamp;
 
---
--- Name: galaxy_galaxy_id_seq; Type: SEQUENCE; Schema: public; Owner: freecodecamp
---
+                    --
+                    -- Name: galaxy_galaxy_id_seq; Type: SEQUENCE; Schema: public; Owner: freecodecamp
+                    --
 
-CREATE SEQUENCE public.galaxy_galaxy_id_seq
-    AS integer
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
+                    CREATE SEQUENCE public.galaxy_galaxy_id_seq
+                        AS integer
+                            START WITH 1
+                                INCREMENT BY 1
+                                    NO MINVALUE
+                                        NO MAXVALUE
+                                            CACHE 1;
 
 
-ALTER TABLE public.galaxy_galaxy_id_seq OWNER TO freecodecamp;
+                                            ALTER TABLE public.galaxy_galaxy_id_seq OWNER TO freecodecamp;
 
---
--- Name: galaxy_galaxy_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: freecodecamp
---
+                                            --
+                                            -- Name: galaxy_galaxy_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: freecodecamp
+                                            --
 
-ALTER SEQUENCE public.galaxy_galaxy_id_seq OWNED BY public.galaxy.galaxy_id;
+                                            ALTER SEQUENCE public.galaxy_galaxy_id_seq OWNED BY public.galaxy.galaxy_id;
 
 
---
--- Name: galaxy_types; Type: TABLE; Schema: public; Owner: freecodecamp
---
+                                            --
+                                            -- Name: galaxy_types; Type: TABLE; Schema: public; Owner: freecodecamp
+                                            --
 
-CREATE TABLE public.galaxy_types (
-    galaxy_types_id integer NOT NULL,
-    name character varying(50) NOT NULL,
-    description text NOT NULL,
-    is_active boolean DEFAULT true NOT NULL
-);
+                                            CREATE TABLE public.galaxy_types (
+                                                galaxy_types_id integer NOT NULL,
+                                                    name character varying(50) NOT NULL,
+                                                        description text NOT NULL,
+                                                            is_active boolean DEFAULT true NOT NULL
+                                                            );
 
 
-ALTER TABLE public.galaxy_types OWNER TO freecodecamp;
+                                                            ALTER TABLE public.galaxy_types OWNER TO freecodecamp;
 
---
--- Name: galaxy_types_galaxy_types_id_seq; Type: SEQUENCE; Schema: public; Owner: freecodecamp
---
+                                                            --
+                                                            -- Name: galaxy_types_galaxy_types_id_seq; Type: SEQUENCE; Schema: public; Owner: freecodecamp
+                                                            --
 
-CREATE SEQUENCE public.galaxy_types_galaxy_types_id_seq
-    AS integer
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
+                                                            CREATE SEQUENCE public.galaxy_types_galaxy_types_id_seq
+                                                                AS integer
+                                                                    START WITH 1
+                                                                        INCREMENT BY 1
+                                                                            NO MINVALUE
+                                                                                NO MAXVALUE
+                                                                                    CACHE 1;
 
 
-ALTER TABLE public.galaxy_types_galaxy_types_id_seq OWNER TO freecodecamp;
+                                                                                    ALTER TABLE public.galaxy_types_galaxy_types_id_seq OWNER TO freecodecamp;
 
---
--- Name: galaxy_types_galaxy_types_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: freecodecamp
---
+                                                                                    --
+                                                                                    -- Name: galaxy_types_galaxy_types_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: freecodecamp
+                                                                                    --
 
-ALTER SEQUENCE public.galaxy_types_galaxy_types_id_seq OWNED BY public.galaxy_types.galaxy_types_id;
+                                                                                    ALTER SEQUENCE public.galaxy_types_galaxy_types_id_seq OWNED BY public.galaxy_types.galaxy_types_id;
 
 
---
--- Name: moon; Type: TABLE; Schema: public; Owner: freecodecamp
---
+                                                                                    --
+                                                                                    -- Name: moon; Type: TABLE; Schema: public; Owner: freecodecamp
+                                                                                    --
 
-CREATE TABLE public.moon (
-    moon_id integer NOT NULL,
-    name character varying(50) NOT NULL,
-    is_spherical boolean NOT NULL,
-    radius_km integer NOT NULL,
-    planet_id integer NOT NULL
-);
+                                                                                    CREATE TABLE public.moon (
+                                                                                        moon_id integer NOT NULL,
+                                                                                            name character varying(50) NOT NULL,
+                                                                                                is_spherical boolean NOT NULL,
+                                                                                                    radius_km integer NOT NULL,
+                                                                                                        planet_id integer NOT NULL
+                                                                                                        );
 
 
-ALTER TABLE public.moon OWNER TO freecodecamp;
+                                                                                                        ALTER TABLE public.moon OWNER TO freecodecamp;
 
---
--- Name: moon_moon_id_seq; Type: SEQUENCE; Schema: public; Owner: freecodecamp
---
+                                                                                                        --
+                                                                                                        -- Name: moon_moon_id_seq; Type: SEQUENCE; Schema: public; Owner: freecodecamp
+                                                                                                        --
 
-CREATE SEQUENCE public.moon_moon_id_seq
-    AS integer
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
+                                                                                                        CREATE SEQUENCE public.moon_moon_id_seq
+                                                                                                            AS integer
+                                                                                                                START WITH 1
+                                                                                                                    INCREMENT BY 1
+                                                                                                                        NO MINVALUE
+                                                                                                                            NO MAXVALUE
+                                                                                                                                CACHE 1;
 
 
-ALTER TABLE public.moon_moon_id_seq OWNER TO freecodecamp;
+                                                                                                                                ALTER TABLE public.moon_moon_id_seq OWNER TO freecodecamp;
 
---
--- Name: moon_moon_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: freecodecamp
---
+                                                                                                                                --
+                                                                                                                                -- Name: moon_moon_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: freecodecamp
+                                                                                                                                --
 
-ALTER SEQUENCE public.moon_moon_id_seq OWNED BY public.moon.moon_id;
+                                                                                                                                ALTER SEQUENCE public.moon_moon_id_seq OWNED BY public.moon.moon_id;
 
 
---
--- Name: planet; Type: TABLE; Schema: public; Owner: freecodecamp
---
+                                                                                                                                --
+                                                                                                                                -- Name: planet; Type: TABLE; Schema: public; Owner: freecodecamp
+                                                                                                                                --
 
-CREATE TABLE public.planet (
-    planet_id integer NOT NULL,
-    name character varying(50) NOT NULL,
-    has_life boolean NOT NULL,
-    distance_from_earth integer NOT NULL,
-    star_id integer NOT NULL
-);
+                                                                                                                                CREATE TABLE public.planet (
+                                                                                                                                    planet_id integer NOT NULL,
+                                                                                                                                        name character varying(50) NOT NULL,
+                                                                                                                                            has_life boolean NOT NULL,
+                                                                                                                                                distance_from_earth integer NOT NULL,
+                                                                                                                                                    star_id integer NOT NULL
+                                                                                                                                                    );
 
 
-ALTER TABLE public.planet OWNER TO freecodecamp;
+                                                                                                                                                    ALTER TABLE public.planet OWNER TO freecodecamp;
 
---
--- Name: planet_planet_id_seq; Type: SEQUENCE; Schema: public; Owner: freecodecamp
---
+                                                                                                                                                    --
+                                                                                                                                                    -- Name: planet_planet_id_seq; Type: SEQUENCE; Schema: public; Owner: freecodecamp
+                                                                                                                                                    --
 
-CREATE SEQUENCE public.planet_planet_id_seq
-    AS integer
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
+                                                                                                                                                    CREATE SEQUENCE public.planet_planet_id_seq
+                                                                                                                                                        AS integer
+                                                                                                                                                            START WITH 1
+                                                                                                                                                                INCREMENT BY 1
+                                                                                                                                                                    NO MINVALUE
+                                                                                                                                                                        NO MAXVALUE
+                                                                                                                                                                            CACHE 1;
 
 
-ALTER TABLE public.planet_planet_id_seq OWNER TO freecodecamp;
+                                                                                                                                                                            ALTER TABLE public.planet_planet_id_seq OWNER TO freecodecamp;
 
---
--- Name: planet_planet_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: freecodecamp
---
+                                                                                                                                                                            --
+                                                                                                                                                                            -- Name: planet_planet_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: freecodecamp
+                                                                                                                                                                            --
 
-ALTER SEQUENCE public.planet_planet_id_seq OWNED BY public.planet.planet_id;
+                                                                                                                                                                            ALTER SEQUENCE public.planet_planet_id_seq OWNED BY public.planet.planet_id;
 
 
---
--- Name: star; Type: TABLE; Schema: public; Owner: freecodecamp
---
+                                                                                                                                                                            --
+                                                                                                                                                                            -- Name: star; Type: TABLE; Schema: public; Owner: freecodecamp
+                                                                                                                                                                            --
 
-CREATE TABLE public.star (
-    star_id integer NOT NULL,
-    name character varying(50) NOT NULL,
-    is_spherical boolean NOT NULL,
-    age_in_millions_of_years integer NOT NULL,
-    galaxy_id integer NOT NULL
-);
+                                                                                                                                                                            CREATE TABLE public.star (
+                                                                                                                                                                                star_id integer NOT NULL,
+                                                                                                                                                                                    name character varying(50) NOT NULL,
+                                                                                                                                                                                        is_spherical boolean NOT NULL,
+                                                                                                                                                                                            age_in_millions_of_years integer NOT NULL,
+                                                                                                                                                                                                galaxy_id integer NOT NULL
+                                                                                                                                                                                                );
 
 
-ALTER TABLE public.star OWNER TO freecodecamp;
+                                                                                                                                                                                                ALTER TABLE public.star OWNER TO freecodecamp;
 
---
--- Name: star_star_id_seq; Type: SEQUENCE; Schema: public; Owner: freecodecamp
---
+                                                                                                                                                                                                --
+                                                                                                                                                                                                -- Name: star_star_id_seq; Type: SEQUENCE; Schema: public; Owner: freecodecamp
+                                                                                                                                                                                                --
 
-CREATE SEQUENCE public.star_star_id_seq
-    AS integer
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
+                                                                                                                                                                                                CREATE SEQUENCE public.star_star_id_seq
+                                                                                                                                                                                                    AS integer
+                                                                                                                                                                                                        START WITH 1
+                                                                                                                                                                                                            INCREMENT BY 1
+                                                                                                                                                                                                                NO MINVALUE
+                                                                                                                                                                                                                    NO MAXVALUE
+                                                                                                                                                                                                                        CACHE 1;
 
 
-ALTER TABLE public.star_star_id_seq OWNER TO freecodecamp;
+                                                                                                                                                                                                                        ALTER TABLE public.star_star_id_seq OWNER TO freecodecamp;
 
---
--- Name: star_star_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: freecodecamp
---
+                                                                                                                                                                                                                        --
+                                                                                                                                                                                                                        -- Name: star_star_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: freecodecamp
+                                                                                                                                                                                                                        --
 
-ALTER SEQUENCE public.star_star_id_seq OWNED BY public.star.star_id;
+                                                                                                                                                                                                                        ALTER SEQUENCE public.star_star_id_seq OWNED BY public.star.star_id;
 
 
---
--- Name: galaxy galaxy_id; Type: DEFAULT; Schema: public; Owner: freecodecamp
---
+                                                                                                                                                                                                                        --
+                                                                                                                                                                                                                        -- Name: galaxy galaxy_id; Type: DEFAULT; Schema: public; Owner: freecodecamp
+                                                                                                                                                                                                                        --
 
-ALTER TABLE ONLY public.galaxy ALTER COLUMN galaxy_id SET DEFAULT nextval('public.galaxy_galaxy_id_seq'::regclass);
+                                                                                                                                                                                                                        ALTER TABLE ONLY public.galaxy ALTER COLUMN galaxy_id SET DEFAULT nextval('public.galaxy_galaxy_id_seq'::regclass);
 
 
---
--- Name: galaxy_types galaxy_types_id; Type: DEFAULT; Schema: public; Owner: freecodecamp
---
+                                                                                                                                                                                                                        --
+                                                                                                                                                                                                                        -- Name: galaxy_types galaxy_types_id; Type: DEFAULT; Schema: public; Owner: freecodecamp
+                                                                                                                                                                                                                        --
 
-ALTER TABLE ONLY public.galaxy_types ALTER COLUMN galaxy_types_id SET DEFAULT nextval('public.galaxy_types_galaxy_types_id_seq'::regclass);
+                                                                                                                                                                                                                        ALTER TABLE ONLY public.galaxy_types ALTER COLUMN galaxy_types_id SET DEFAULT nextval('public.galaxy_types_galaxy_types_id_seq'::regclass);
 
 
---
--- Name: moon moon_id; Type: DEFAULT; Schema: public; Owner: freecodecamp
---
+                                                                                                                                                                                                                        --
+                                                                                                                                                                                                                        -- Name: moon moon_id; Type: DEFAULT; Schema: public; Owner: freecodecamp
+                                                                                                                                                                                                                        --
 
-ALTER TABLE ONLY public.moon ALTER COLUMN moon_id SET DEFAULT nextval('public.moon_moon_id_seq'::regclass);
+                                                                                                                                                                                                                        ALTER TABLE ONLY public.moon ALTER COLUMN moon_id SET DEFAULT nextval('public.moon_moon_id_seq'::regclass);
 
 
---
--- Name: planet planet_id; Type: DEFAULT; Schema: public; Owner: freecodecamp
---
+                                                                                                                                                                                                                        --
+                                                                                                                                                                                                                        -- Name: planet planet_id; Type: DEFAULT; Schema: public; Owner: freecodecamp
+                                                                                                                                                                                                                        --
 
-ALTER TABLE ONLY public.planet ALTER COLUMN planet_id SET DEFAULT nextval('public.planet_planet_id_seq'::regclass);
+                                                                                                                                                                                                                        ALTER TABLE ONLY public.planet ALTER COLUMN planet_id SET DEFAULT nextval('public.planet_planet_id_seq'::regclass);
 
 
---
--- Name: star star_id; Type: DEFAULT; Schema: public; Owner: freecodecamp
---
+                                                                                                                                                                                                                        --
+                                                                                                                                                                                                                        -- Name: star star_id; Type: DEFAULT; Schema: public; Owner: freecodecamp
+                                                                                                                                                                                                                        --
 
-ALTER TABLE ONLY public.star ALTER COLUMN star_id SET DEFAULT nextval('public.star_star_id_seq'::regclass);
+                                                                                                                                                                                                                        ALTER TABLE ONLY public.star ALTER COLUMN star_id SET DEFAULT nextval('public.star_star_id_seq'::regclass);
 
 
---
--- Data for Name: galaxy; Type: TABLE DATA; Schema: public; Owner: freecodecamp
---
+                                                                                                                                                                                                                        --
+                                                                                                                                                                                                                        -- Data for Name: galaxy; Type: TABLE DATA; Schema: public; Owner: freecodecamp
+                                                                                                                                                                                                                        --
 
-INSERT INTO public.galaxy VALUES (1, 'Milky Way', NULL, true, 0);
-INSERT INTO public.galaxy VALUES (2, 'Andromeda', NULL, false, 2.5);
-INSERT INTO public.galaxy VALUES (3, 'Sombrero', NULL, false, 29.3);
-INSERT INTO public.galaxy VALUES (4, 'Triangulum', NULL, false, 2.7);
-INSERT INTO public.galaxy VALUES (5, 'Centaurus A', NULL, false, 11.0);
-INSERT INTO public.galaxy VALUES (6, 'Whirlpool', NULL, false, 23.0);
+                                                                                                                                                                                                                        INSERT INTO public.galaxy VALUES (1, 'Milky Way', NULL, true, 0);
+                                                                                                                                                                                                                        INSERT INTO public.galaxy VALUES (2, 'Andromeda', NULL, false, 2.5);
+                                                                                                                                                                                                                        INSERT INTO public.galaxy VALUES (3, 'Sombrero', NULL, false, 29.3);
+                                                                                                                                                                                                                        INSERT INTO public.galaxy VALUES (4, 'Triangulum', NULL, false, 2.7);
+                                                                                                                                                                                                                        INSERT INTO public.galaxy VALUES (5, 'Centaurus A', NULL, false, 11.0);
+                                                                                                                                                                                                                        INSERT INTO public.galaxy VALUES (6, 'Whirlpool', NULL, false, 23.0);
 
 
---
--- Data for Name: galaxy_types; Type: TABLE DATA; Schema: public; Owner: freecodecamp
---
+                                                                                                                                                                                                                        --
+                                                                                                                                                                                                                        -- Data for Name: galaxy_types; Type: TABLE DATA; Schema: public; Owner: freecodecamp
+                                                                                                                                                                                                                        --
 
-INSERT INTO public.galaxy_types VALUES (1, 'Spiral', 'A galaxy with a central bulge and spiral arms, like the Milky Way.', true);
-INSERT INTO public.galaxy_types VALUES (2, 'Elliptical', 'A smooth, nearly featureless brightness profile and an elliptical shape.', true);
-INSERT INTO public.galaxy_types VALUES (3, 'Irregular', 'A galaxy that does not have a distinct regular shape.', false);
+                                                                                                                                                                                                                        INSERT INTO public.galaxy_types VALUES (1, 'Spiral', 'A galaxy with a central bulge and spiral arms, like the Milky Way.', true);
+                                                                                                                                                                                                                        INSERT INTO public.galaxy_types VALUES (2, 'Elliptical', 'A smooth, nearly featureless brightness profile and an elliptical shape.', true);
+                                                                                                                                                                                                                        INSERT INTO public.galaxy_types VALUES (3, 'Irregular', 'A galaxy that does not have a distinct regular shape.', false);
 
 
---
--- Data for Name: moon; Type: TABLE DATA; Schema: public; Owner: freecodecamp
---
+                                                                                                                                                                                                                        --
+                                                                                                                                                                                                                        -- Data for Name: moon; Type: TABLE DATA; Schema: public; Owner: freecodecamp
+                                                                                                                                                                                                                        --
 
-INSERT INTO public.moon VALUES (5, 'The Moon', true, 1737, 1);
-INSERT INTO public.moon VALUES (25, 'Phobos', false, 11, 2);
-INSERT INTO public.moon VALUES (26, 'Deimos', false, 6, 2);
-INSERT INTO public.moon VALUES (27, 'Io', true, 1821, 3);
-INSERT INTO public.moon VALUES (28, 'Europa', true, 1560, 3);
-INSERT INTO public.moon VALUES (29, 'Ganymede', true, 2634, 3);
-INSERT INTO public.moon VALUES (30, 'Titan', true, 2574, 4);
-INSERT INTO public.moon VALUES (31, 'Enceladus', true, 252, 4);
-INSERT INTO public.moon VALUES (38, 'Callisto', true, 2410, 3);
-INSERT INTO public.moon VALUES (41, 'Rhea', true, 763, 4);
-INSERT INTO public.moon VALUES (42, 'Mimas', true, 198, 4);
-INSERT INTO public.moon VALUES (43, 'Miranda', true, 235, 5);
-INSERT INTO public.moon VALUES (44, 'Ariel', true, 578, 5);
-INSERT INTO public.moon VALUES (45, 'Umbriel', true, 584, 5);
-INSERT INTO public.moon VALUES (46, 'Titania', true, 788, 5);
-INSERT INTO public.moon VALUES (47, 'Oberon', true, 761, 5);
-INSERT INTO public.moon VALUES (48, 'Triton', true, 1353, 6);
-INSERT INTO public.moon VALUES (49, 'Nereid', false, 170, 6);
-INSERT INTO public.moon VALUES (50, 'Charon', true, 606, 7);
-INSERT INTO public.moon VALUES (51, 'Nix', false, 23, 7);
-INSERT INTO public.moon VALUES (52, 'Hydra', false, 30, 7);
+                                                                                                                                                                                                                        INSERT INTO public.moon VALUES (5, 'The Moon', true, 1737, 1);
+                                                                                                                                                                                                                        INSERT INTO public.moon VALUES (25, 'Phobos', false, 11, 2);
+                                                                                                                                                                                                                        INSERT INTO public.moon VALUES (26, 'Deimos', false, 6, 2);
+                                                                                                                                                                                                                        INSERT INTO public.moon VALUES (27, 'Io', true, 1821, 3);
+                                                                                                                                                                                                                        INSERT INTO public.moon VALUES (28, 'Europa', true, 1560, 3);
+                                                                                                                                                                                                                        INSERT INTO public.moon VALUES (29, 'Ganymede', true, 2634, 3);
+                                                                                                                                                                                                                        INSERT INTO public.moon VALUES (30, 'Titan', true, 2574, 4);
+                                                                                                                                                                                                                        INSERT INTO public.moon VALUES (31, 'Enceladus', true, 252, 4);
+                                                                                                                                                                                                                        INSERT INTO public.moon VALUES (38, 'Callisto', true, 2410, 3);
+                                                                                                                                                                                                                        INSERT INTO public.moon VALUES (41, 'Rhea', true, 763, 4);
+                                                                                                                                                                                                                        INSERT INTO public.moon VALUES (42, 'Mimas', true, 198, 4);
+                                                                                                                                                                                                                        INSERT INTO public.moon VALUES (43, 'Miranda', true, 235, 5);
+                                                                                                                                                                                                                        INSERT INTO public.moon VALUES (44, 'Ariel', true, 578, 5);
+                                                                                                                                                                                                                        INSERT INTO public.moon VALUES (45, 'Umbriel', true, 584, 5);
+                                                                                                                                                                                                                        INSERT INTO public.moon VALUES (46, 'Titania', true, 788, 5);
+                                                                                                                                                                                                                        INSERT INTO public.moon VALUES (47, 'Oberon', true, 761, 5);
+                                                                                                                                                                                                                        INSERT INTO public.moon VALUES (48, 'Triton', true, 1353, 6);
+                                                                                                                                                                                                                        INSERT INTO public.moon VALUES (49, 'Nereid', false, 170, 6);
+                                                                                                                                                                                                                        INSERT INTO public.moon VALUES (50, 'Charon', true, 606, 7);
+                                                                                                                                                                                                                        INSERT INTO public.moon VALUES (51, 'Nix', false, 23, 7);
+                                                                                                                                                                                                                        INSERT INTO public.moon VALUES (52, 'Hydra', false, 30, 7);
 
 
---
--- Data for Name: planet; Type: TABLE DATA; Schema: public; Owner: freecodecamp
---
+                                                                                                                                                                                                                        --
+                                                                                                                                                                                                                        -- Data for Name: planet; Type: TABLE DATA; Schema: public; Owner: freecodecamp
+                                                                                                                                                                                                                        --
 
-INSERT INTO public.planet VALUES (1, 'Earth', true, 0, 1);
-INSERT INTO public.planet VALUES (2, 'Mars', false, 78, 1);
-INSERT INTO public.planet VALUES (3, 'Jupiter', false, 628, 1);
-INSERT INTO public.planet VALUES (4, 'Saturn', false, 1277, 1);
-INSERT INTO public.planet VALUES (5, 'Uranus', false, 2721, 1);
-INSERT INTO public.planet VALUES (6, 'Neptune', false, 4347, 1);
-INSERT INTO public.planet VALUES (7, 'Mercury', false, 91, 1);
-INSERT INTO public.planet VALUES (8, 'Venus', false, 41, 1);
-INSERT INTO public.planet VALUES (9, 'Pluto', false, 7500, 1);
-INSERT INTO public.planet VALUES (10, 'Eris', false, 10000, 1);
-INSERT INTO public.planet VALUES (11, 'Haumea', false, 8000, 1);
-INSERT INTO public.planet VALUES (12, 'Makemake', false, 9000, 1);
+                                                                                                                                                                                                                        INSERT INTO public.planet VALUES (1, 'Earth', true, 0, 1);
+                                                                                                                                                                                                                        INSERT INTO public.planet VALUES (2, 'Mars', false, 78, 1);
+                                                                                                                                                                                                                        INSERT INTO public.planet VALUES (3, 'Jupiter', false, 628, 1);
+                                                                                                                                                                                                                        INSERT INTO public.planet VALUES (4, 'Saturn', false, 1277, 1);
+                                                                                                                                                                                                                        INSERT INTO public.planet VALUES (5, 'Uranus', false, 2721, 1);
+                                                                                                                                                                                                                        INSERT INTO public.planet VALUES (6, 'Neptune', false, 4347, 1);
+                                                                                                                                                                                                                        INSERT INTO public.planet VALUES (7, 'Mercury', false, 91, 1);
+                                                                                                                                                                                                                        INSERT INTO public.planet VALUES (8, 'Venus', false, 41, 1);
+                                                                                                                                                                                                                        INSERT INTO public.planet VALUES (9, 'Pluto', false, 7500, 1);
+                                                                                                                                                                                                                        INSERT INTO public.planet VALUES (10, 'Eris', false, 10000, 1);
+                                                                                                                                                                                                                        INSERT INTO public.planet VALUES (11, 'Haumea', false, 8000, 1);
+                                                                                                                                                                                                                        INSERT INTO public.planet VALUES (12, 'Makemake', false, 9000, 1);
 
 
---
--- Data for Name: star; Type: TABLE DATA; Schema: public; Owner: freecodecamp
---
+                                                                                                                                                                                                                        --
+                                                                                                                                                                                                                        -- Data for Name: star; Type: TABLE DATA; Schema: public; Owner: freecodecamp
+                                                                                                                                                                                                                        --
 
-INSERT INTO public.star VALUES (1, 'Sun', true, 4600, 1);
-INSERT INTO public.star VALUES (2, 'Sirius', true, 242, 1);
-INSERT INTO public.star VALUES (3, 'Vega', true, 455, 1);
-INSERT INTO public.star VALUES (4, 'Rigel', true, 8, 1);
-INSERT INTO public.star VALUES (5, 'Betelgeuse', true, 10, 1);
-INSERT INTO public.star VALUES (6, 'Alpha Centauri', true, 5000, 1);
+                                                                                                                                                                                                                        INSERT INTO public.star VALUES (1, 'Sun', true, 4600, 1);
+                                                                                                                                                                                                                        INSERT INTO public.star VALUES (2, 'Sirius', true, 242, 1);
+                                                                                                                                                                                                                        INSERT INTO public.star VALUES (3, 'Vega', true, 455, 1);
+                                                                                                                                                                                                                        INSERT INTO public.star VALUES (4, 'Rigel', true, 8, 1);
+                                                                                                                                                                                                                        INSERT INTO public.star VALUES (5, 'Betelgeuse', true, 10, 1);
+                                                                                                                                                                                                                        INSERT INTO public.star VALUES (6, 'Alpha Centauri', true, 5000, 1);
 
 
---
--- Name: galaxy_galaxy_id_seq; Type: SEQUENCE SET; Schema: public; Owner: freecodecamp
---
+                                                                                                                                                                                                                        --
+                                                                                                                                                                                                                        -- Name: galaxy_galaxy_id_seq; Type: SEQUENCE SET; Schema: public; Owner: freecodecamp
+                                                                                                                                                                                                                        --
 
-SELECT pg_catalog.setval('public.galaxy_galaxy_id_seq', 6, true);
+                                                                                                                                                                                                                        SELECT pg_catalog.setval('public.galaxy_galaxy_id_seq', 6, true);
 
 
---
--- Name: galaxy_types_galaxy_types_id_seq; Type: SEQUENCE SET; Schema: public; Owner: freecodecamp
---
+                                                                                                                                                                                                                        --
+                                                                                                                                                                                                                        -- Name: galaxy_types_galaxy_types_id_seq; Type: SEQUENCE SET; Schema: public; Owner: freecodecamp
+                                                                                                                                                                                                                        --
 
-SELECT pg_catalog.setval('public.galaxy_types_galaxy_types_id_seq', 3, true);
+                                                                                                                                                                                                                        SELECT pg_catalog.setval('public.galaxy_types_galaxy_types_id_seq', 3, true);
 
 
---
--- Name: moon_moon_id_seq; Type: SEQUENCE SET; Schema: public; Owner: freecodecamp
---
+                                                                                                                                                                                                                        --
+                                                                                                                                                                                                                        -- Name: moon_moon_id_seq; Type: SEQUENCE SET; Schema: public; Owner: freecodecamp
+                                                                                                                                                                                                                        --
 
-SELECT pg_catalog.setval('public.moon_moon_id_seq', 52, true);
+                                                                                                                                                                                                                        SELECT pg_catalog.setval('public.moon_moon_id_seq', 52, true);
 
 
---
--- Name: planet_planet_id_seq; Type: SEQUENCE SET; Schema: public; Owner: freecodecamp
---
+                                                                                                                                                                                                                        --
+                                                                                                                                                                                                                        -- Name: planet_planet_id_seq; Type: SEQUENCE SET; Schema: public; Owner: freecodecamp
+                                                                                                                                                                                                                        --
 
-SELECT pg_catalog.setval('public.planet_planet_id_seq', 12, true);
+                                                                                                                                                                                                                        SELECT pg_catalog.setval('public.planet_planet_id_seq', 12, true);
 
 
---
--- Name: star_star_id_seq; Type: SEQUENCE SET; Schema: public; Owner: freecodecamp
---
+                                                                                                                                                                                                                        --
+                                                                                                                                                                                                                        -- Name: star_star_id_seq; Type: SEQUENCE SET; Schema: public; Owner: freecodecamp
+                                                                                                                                                                                                                        --
 
-SELECT pg_catalog.setval('public.star_star_id_seq', 6, true);
+                                                                                                                                                                                                                        SELECT pg_catalog.setval('public.star_star_id_seq', 6, true);
 
 
---
--- Name: galaxy galaxy_name_key; Type: CONSTRAINT; Schema: public; Owner: freecodecamp
---
+                                                                                                                                                                                                                        --
+                                                                                                                                                                                                                        -- Name: galaxy galaxy_name_key; Type: CONSTRAINT; Schema: public; Owner: freecodecamp
+                                                                                                                                                                                                                        --
 
-ALTER TABLE ONLY public.galaxy
-    ADD CONSTRAINT galaxy_name_key UNIQUE (name);
+                                                                                                                                                                                                                        ALTER TABLE ONLY public.galaxy
+                                                                                                                                                                                                                            ADD CONSTRAINT galaxy_name_key UNIQUE (name);
 
 
---
--- Name: galaxy galaxy_pkey; Type: CONSTRAINT; Schema: public; Owner: freecodecamp
---
+                                                                                                                                                                                                                            --
+                                                                                                                                                                                                                            -- Name: galaxy galaxy_pkey; Type: CONSTRAINT; Schema: public; Owner: freecodecamp
+                                                                                                                                                                                                                            --
 
-ALTER TABLE ONLY public.galaxy
-    ADD CONSTRAINT galaxy_pkey PRIMARY KEY (galaxy_id);
+                                                                                                                                                                                                                            ALTER TABLE ONLY public.galaxy
+                                                                                                                                                                                                                                ADD CONSTRAINT galaxy_pkey PRIMARY KEY (galaxy_id);
 
 
---
--- Name: galaxy_types galaxy_types_name_key; Type: CONSTRAINT; Schema: public; Owner: freecodecamp
---
+                                                                                                                                                                                                                                --
+                                                                                                                                                                                                                                -- Name: galaxy_types galaxy_types_name_key; Type: CONSTRAINT; Schema: public; Owner: freecodecamp
+                                                                                                                                                                                                                                --
 
-ALTER TABLE ONLY public.galaxy_types
-    ADD CONSTRAINT galaxy_types_name_key UNIQUE (name);
+                                                                                                                                                                                                                                ALTER TABLE ONLY public.galaxy_types
+                                                                                                                                                                                                                                    ADD CONSTRAINT galaxy_types_name_key UNIQUE (name);
 
 
---
--- Name: galaxy_types galaxy_types_pkey; Type: CONSTRAINT; Schema: public; Owner: freecodecamp
---
+                                                                                                                                                                                                                                    --
+                                                                                                                                                                                                                                    -- Name: galaxy_types galaxy_types_pkey; Type: CONSTRAINT; Schema: public; Owner: freecodecamp
+                                                                                                                                                                                                                                    --
 
-ALTER TABLE ONLY public.galaxy_types
-    ADD CONSTRAINT galaxy_types_pkey PRIMARY KEY (galaxy_types_id);
+                                                                                                                                                                                                                                    ALTER TABLE ONLY public.galaxy_types
+                                                                                                                                                                                                                                        ADD CONSTRAINT galaxy_types_pkey PRIMARY KEY (galaxy_types_id);
 
 
---
--- Name: moon moon_name_key; Type: CONSTRAINT; Schema: public; Owner: freecodecamp
---
+                                                                                                                                                                                                                                        --
+                                                                                                                                                                                                                                        -- Name: moon moon_name_key; Type: CONSTRAINT; Schema: public; Owner: freecodecamp
+                                                                                                                                                                                                                                        --
 
-ALTER TABLE ONLY public.moon
-    ADD CONSTRAINT moon_name_key UNIQUE (name);
+                                                                                                                                                                                                                                        ALTER TABLE ONLY public.moon
+                                                                                                                                                                                                                                            ADD CONSTRAINT moon_name_key UNIQUE (name);
 
 
---
--- Name: moon moon_pkey; Type: CONSTRAINT; Schema: public; Owner: freecodecamp
---
+                                                                                                                                                                                                                                            --
+                                                                                                                                                                                                                                            -- Name: moon moon_pkey; Type: CONSTRAINT; Schema: public; Owner: freecodecamp
+                                                                                                                                                                                                                                            --
 
-ALTER TABLE ONLY public.moon
-    ADD CONSTRAINT moon_pkey PRIMARY KEY (moon_id);
+                                                                                                                                                                                                                                            ALTER TABLE ONLY public.moon
+                                                                                                                                                                                                                                                ADD CONSTRAINT moon_pkey PRIMARY KEY (moon_id);
 
 
---
--- Name: planet planet_name_key; Type: CONSTRAINT; Schema: public; Owner: freecodecamp
---
+                                                                                                                                                                                                                                                --
+                                                                                                                                                                                                                                                -- Name: planet planet_name_key; Type: CONSTRAINT; Schema: public; Owner: freecodecamp
+                                                                                                                                                                                                                                                --
 
-ALTER TABLE ONLY public.planet
-    ADD CONSTRAINT planet_name_key UNIQUE (name);
+                                                                                                                                                                                                                                                ALTER TABLE ONLY public.planet
+                                                                                                                                                                                                                                                    ADD CONSTRAINT planet_name_key UNIQUE (name);
 
 
---
--- Name: planet planet_pkey; Type: CONSTRAINT; Schema: public; Owner: freecodecamp
---
+                                                                                                                                                                                                                                                    --
+                                                                                                                                                                                                                                                    -- Name: planet planet_pkey; Type: CONSTRAINT; Schema: public; Owner: freecodecamp
+                                                                                                                                                                                                                                                    --
 
-ALTER TABLE ONLY public.planet
-    ADD CONSTRAINT planet_pkey PRIMARY KEY (planet_id);
+                                                                                                                                                                                                                                                    ALTER TABLE ONLY public.planet
+                                                                                                                                                                                                                                                        ADD CONSTRAINT planet_pkey PRIMARY KEY (planet_id);
 
 
---
--- Name: star star_name_key; Type: CONSTRAINT; Schema: public; Owner: freecodecamp
---
+                                                                                                                                                                                                                                                        --
+                                                                                                                                                                                                                                                        -- Name: star star_name_key; Type: CONSTRAINT; Schema: public; Owner: freecodecamp
+                                                                                                                                                                                                                                                        --
 
-ALTER TABLE ONLY public.star
-    ADD CONSTRAINT star_name_key UNIQUE (name);
+                                                                                                                                                                                                                                                        ALTER TABLE ONLY public.star
+                                                                                                                                                                                                                                                            ADD CONSTRAINT star_name_key UNIQUE (name);
 
 
---
--- Name: star star_pkey; Type: CONSTRAINT; Schema: public; Owner: freecodecamp
---
+                                                                                                                                                                                                                                                            --
+                                                                                                                                                                                                                                                            -- Name: star star_pkey; Type: CONSTRAINT; Schema: public; Owner: freecodecamp
+                                                                                                                                                                                                                                                            --
 
-ALTER TABLE ONLY public.star
-    ADD CONSTRAINT star_pkey PRIMARY KEY (star_id);
+                                                                                                                                                                                                                                                            ALTER TABLE ONLY public.star
+                                                                                                                                                                                                                                                                ADD CONSTRAINT star_pkey PRIMARY KEY (star_id);
 
 
---
--- Name: moon moon_planet_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: freecodecamp
---
+                                                                                                                                                                                                                                                                --
+                                                                                                                                                                                                                                                                -- Name: moon moon_planet_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: freecodecamp
+                                                                                                                                                                                                                                                                --
 
-ALTER TABLE ONLY public.moon
-    ADD CONSTRAINT moon_planet_id_fkey FOREIGN KEY (planet_id) REFERENCES public.planet(planet_id);
+                                                                                                                                                                                                                                                                ALTER TABLE ONLY public.moon
+                                                                                                                                                                                                                                                                    ADD CONSTRAINT moon_planet_id_fkey FOREIGN KEY (planet_id) REFERENCES public.planet(planet_id);
 
 
---
--- Name: planet planet_star_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: freecodecamp
---
+                                                                                                                                                                                                                                                                    --
+                                                                                                                                                                                                                                                                    -- Name: planet planet_star_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: freecodecamp
+                                                                                                                                                                                                                                                                    --
 
-ALTER TABLE ONLY public.planet
-    ADD CONSTRAINT planet_star_id_fkey FOREIGN KEY (star_id) REFERENCES public.star(star_id);
+                                                                                                                                                                                                                                                                    ALTER TABLE ONLY public.planet
+                                                                                                                                                                                                                                                                        ADD CONSTRAINT planet_star_id_fkey FOREIGN KEY (star_id) REFERENCES public.star(star_id);
 
 
---
--- Name: star star_galaxy_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: freecodecamp
---
+                                                                                                                                                                                                                                                                        --
+                                                                                                                                                                                                                                                                        -- Name: star star_galaxy_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: freecodecamp
+                                                                                                                                                                                                                                                                        --
 
-ALTER TABLE ONLY public.star
-    ADD CONSTRAINT star_galaxy_id_fkey FOREIGN KEY (galaxy_id) REFERENCES public.galaxy(galaxy_id);
+                                                                                                                                                                                                                                                                        ALTER TABLE ONLY public.star
+                                                                                                                                                                                                                                                                            ADD CONSTRAINT star_galaxy_id_fkey FOREIGN KEY (galaxy_id) REFERENCES public.galaxy(galaxy_id);
 
 
---
--- PostgreSQL database dump complete
---
+                                                                                                                                                                                                                                                                            --
+                                                                                                                                                                                                                                                                            -- PostgreSQL database dump complete
+                                                                                                                                                                                                                                                                            --
 
+                                                                                                                                                                                                                                                                            
